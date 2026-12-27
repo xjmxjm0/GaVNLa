@@ -1,0 +1,959 @@
+{
+  "source": "https://api.vndb.org/kana/vn",
+  "date": "2026-12-27T04:08:45.502Z",
+  "books": [
+    {
+      "id": "v20424",
+      "title": "夏日口袋",
+      "orig": "Summer Pockets",
+      "latin": "Summer Pockets",
+      "dev": "Key",
+      "released": "2018-06-29",
+      "rating": 84.7,
+      "votes": 4921,
+      "minutes": 3250,
+      "platforms": [
+        "win",
+        "ios",
+        "and",
+        "ps4",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "ko",
+        "pt-br",
+        "ru",
+        "vi",
+        "zh-Hans"
+      ],
+      "tags": [
+        "恋爱",
+        "喜剧"
+      ],
+      "cover": "https://t.vndb.org/cv.t/30/85430.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v2002",
+      "title": "命运石之门",
+      "orig": "STEINS;GATE",
+      "latin": "STEINS;GATE",
+      "dev": "NITRO PLUS / MAGES. / MAGES. Inc.",
+      "released": "2009-10-15",
+      "rating": 90.2,
+      "votes": 17440,
+      "minutes": 2624,
+      "platforms": [
+        "win",
+        "lin",
+        "ios",
+        "and",
+        "psp",
+        "ps3",
+        "ps4",
+        "ps5",
+        "psv",
+        "swi",
+        "sw2",
+        "xb3",
+        "xxs"
+      ],
+      "languages": [
+        "ar",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-br",
+        "ru",
+        "th",
+        "tr",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "恋爱",
+        "科幻",
+        "成年主角",
+        "剧情",
+        "多结局",
+        "喜剧",
+        "悬疑"
+      ],
+      "cover": "https://t.vndb.org/cv.t/19/77819.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v7771",
+      "title": "白色相簿2",
+      "orig": "WHITE ALBUM2",
+      "latin": "WHITE ALBUM2",
+      "dev": "Leaf / AQUAPLUS / STING CO., LTD.",
+      "released": "2010-03-26",
+      "rating": 90,
+      "votes": 4809,
+      "minutes": 4800,
+      "platforms": [
+        "win",
+        "psp",
+        "ps3",
+        "psv",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "en",
+        "ja",
+        "ko",
+        "pt-br",
+        "uk",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "剧情",
+        "多结局",
+        "恋爱",
+        "成年主角"
+      ],
+      "cover": "https://t.vndb.org/cv.t/62/88962.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v12849",
+      "title": "苍之彼方的四重奏",
+      "orig": "蒼の彼方のフォーリズム",
+      "latin": "Ao no Kanata no Four Rhythm",
+      "dev": "sprite",
+      "released": "2014-11-28",
+      "rating": 82.5,
+      "votes": 6758,
+      "minutes": 2655,
+      "platforms": [
+        "win",
+        "lin",
+        "ios",
+        "and",
+        "ps4",
+        "psv",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "喜剧",
+        "多结局",
+        "恋爱"
+      ],
+      "cover": "https://t.vndb.org/cv.t/55/79855.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v777",
+      "title": "魔法使之夜",
+      "orig": "魔法使いの夜",
+      "latin": "Mahoutsukai no Yoru",
+      "dev": "TYPE-MOON / HuneX / Lasengle Inc.",
+      "released": "2012-04-12",
+      "rating": 86.2,
+      "votes": 5971,
+      "minutes": 1845,
+      "platforms": [
+        "win",
+        "lin",
+        "mac",
+        "ios",
+        "and",
+        "ps4",
+        "psv",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "ru",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "女性主角",
+        "线性剧情",
+        "单线叙事"
+      ],
+      "cover": "https://t.vndb.org/cv.t/24/85324.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v19073",
+      "title": "千恋＊万花",
+      "orig": "千恋＊万花",
+      "latin": "Senren * Banka",
+      "dev": "Yuzusoft",
+      "released": "2016-07-29",
+      "rating": 76.4,
+      "votes": 5612,
+      "minutes": 2730,
+      "platforms": [
+        "win",
+        "and",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "奇幻",
+        "恋爱",
+        "多结局"
+      ],
+      "cover": "https://t.vndb.org/cv.t/46/80746.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v12402",
+      "title": "海市蜃楼之馆",
+      "orig": "ファタモルガーナの館",
+      "latin": "Fata Morgana no Yakata",
+      "dev": "NOVECT",
+      "released": "2012-12-31",
+      "rating": 87.8,
+      "votes": 8016,
+      "minutes": 2118,
+      "platforms": [
+        "win",
+        "ios",
+        "and",
+        "ps4",
+        "psv",
+        "swi",
+        "n3d"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt-br",
+        "ru",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "恐怖",
+        "悬疑",
+        "恋爱",
+        "剧情"
+      ],
+      "cover": "https://t.vndb.org/cv.t/31/77731.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v34",
+      "title": "星之梦",
+      "orig": "planetarian ～ちいさなほしのゆめ～",
+      "latin": "planetarian ~Chiisana Hoshi no Yume~",
+      "dev": "Key",
+      "released": "2004-11-29",
+      "rating": 78.4,
+      "votes": 8865,
+      "minutes": 234,
+      "platforms": [
+        "win",
+        "lin",
+        "mac",
+        "ios",
+        "and",
+        "nds",
+        "psp",
+        "ps2",
+        "psv",
+        "swi",
+        "vnd",
+        "web",
+        "mob"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-br",
+        "ru",
+        "tr",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "科幻",
+        "成年主角",
+        "线性剧情",
+        "单结局",
+        "剧情",
+        "单线叙事"
+      ],
+      "cover": "https://t.vndb.org/cv.t/96/75896.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v4",
+      "title": "CLANNAD",
+      "orig": "CLANNAD",
+      "latin": "CLANNAD",
+      "dev": "Key",
+      "released": "2004-04-28",
+      "rating": 87.3,
+      "votes": 11732,
+      "minutes": 4694,
+      "platforms": [
+        "win",
+        "ios",
+        "and",
+        "psp",
+        "ps2",
+        "ps3",
+        "ps4",
+        "psv",
+        "swi",
+        "vnd",
+        "xb3",
+        "mob"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt-br",
+        "ru",
+        "vi",
+        "zh-Hans"
+      ],
+      "tags": [
+        "恋爱",
+        "喜剧",
+        "多结局",
+        "剧情"
+      ],
+      "cover": "https://t.vndb.org/cv.t/95/75895.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v11",
+      "title": "Fate/stay night",
+      "orig": "Fate/stay night",
+      "latin": "Fate/stay night",
+      "dev": "TYPE-MOON",
+      "released": "2004-01-30",
+      "rating": 86.3,
+      "votes": 19691,
+      "minutes": 5400,
+      "platforms": [
+        "win",
+        "lin",
+        "mac",
+        "ios",
+        "and",
+        "nds",
+        "psp",
+        "ps2",
+        "psv",
+        "swi",
+        "vnd",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt-br",
+        "ru",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "奇幻",
+        "悬疑",
+        "喜剧",
+        "多结局",
+        "生死"
+      ],
+      "cover": "https://t.vndb.org/cv.t/71/89071.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v17909",
+      "title": "月姬",
+      "orig": "月姫 -A piece of blue glass moon-",
+      "latin": "Tsukihime -A piece of blue glass moon-",
+      "dev": "TYPE-MOON",
+      "released": "2021-08-26",
+      "rating": 88.2,
+      "votes": 3191,
+      "minutes": 3600,
+      "platforms": [
+        "win",
+        "lin",
+        "mac",
+        "and",
+        "ps4",
+        "psv",
+        "swi",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "en",
+        "es",
+        "fr",
+        "ja",
+        "ko",
+        "pt-br",
+        "ru",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "喜剧",
+        "恋爱"
+      ],
+      "cover": "https://t.vndb.org/cv.t/86/86686.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v24",
+      "title": "海猫鸣泣之时",
+      "orig": "うみねこのなく頃に",
+      "latin": "Umineko no Naku Koro ni",
+      "dev": "07th Expansion",
+      "released": "2007-08-17",
+      "rating": 88.7,
+      "votes": 14368,
+      "minutes": 4560,
+      "platforms": [
+        "win",
+        "lin",
+        "mac",
+        "ios",
+        "and",
+        "psp",
+        "ps3",
+        "ps4",
+        "ps5",
+        "psv",
+        "swi",
+        "vnd",
+        "xbo",
+        "xxs",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-br",
+        "ru",
+        "tr",
+        "uk",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "奇幻",
+        "恐怖",
+        "线性剧情",
+        "剧情",
+        "单线叙事",
+        "成年主角"
+      ],
+      "cover": "https://t.vndb.org/cv.t/23/85323.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v562",
+      "title": "樱之诗",
+      "orig": "サクラノ詩－櫻の森の上を舞う－",
+      "latin": "Sakura no Uta -Sakura no Mori no Ue o Mau-",
+      "dev": "Makura",
+      "released": "2008-09-26",
+      "rating": 87.3,
+      "votes": 2788,
+      "minutes": 3900,
+      "platforms": [
+        "win",
+        "and",
+        "web"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "ru",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "恋爱",
+        "现代",
+        "剧情"
+      ],
+      "cover": "https://t.vndb.org/cv.t/63/79663.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v5",
+      "title": "Little Busters!",
+      "orig": "リトルバスターズ！",
+      "latin": "Little Busters!",
+      "dev": "Key",
+      "released": "2007-07-27",
+      "rating": 86.4,
+      "votes": 9478,
+      "minutes": 4972,
+      "platforms": [
+        "win",
+        "and",
+        "psp",
+        "ps2",
+        "ps3",
+        "psv",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "pt-br",
+        "ru",
+        "zh-Hans"
+      ],
+      "tags": [
+        "恋爱",
+        "剧情",
+        "多结局"
+      ],
+      "cover": "https://t.vndb.org/cv.t/12/75612.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v2016",
+      "title": "装甲恶鬼村正",
+      "orig": "装甲悪鬼村正",
+      "latin": "Soukou Akki Muramasa",
+      "dev": "NITRO PLUS",
+      "released": "2009-10-30",
+      "rating": 90,
+      "votes": 6444,
+      "minutes": 4396,
+      "platforms": [
+        "win",
+        "and",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ],
+      "tags": [
+        "多结局",
+        "生死",
+        "喜剧"
+      ],
+      "cover": "https://t.vndb.org/cv.t/25/77925.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v7014",
+      "title": "弹丸论破",
+      "orig": "ダンガンロンパ 希望の学園と絶望の高校生",
+      "latin": "Dangan Ronpa: Kibou no Gakuen to Zetsubou no Koukousei",
+      "dev": "Spike Co., Ltd.",
+      "released": "2010-11-25",
+      "rating": 76.1,
+      "votes": 16543,
+      "minutes": 1800,
+      "platforms": [
+        "win",
+        "lin",
+        "mac",
+        "ios",
+        "and",
+        "psp",
+        "ps4",
+        "psv",
+        "swi",
+        "xbo",
+        "xxs"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-br",
+        "ru",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "线性剧情",
+        "生死"
+      ],
+      "cover": "https://t.vndb.org/cv.t/15/75815.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v1474",
+      "title": "星空的记忆",
+      "orig": "星空のメモリア-Wish upon a shooting star-",
+      "latin": "Hoshizora no Memoria -Wish Upon a Shooting Star-",
+      "dev": "FAVORITE",
+      "released": "2009-03-27",
+      "rating": 77.7,
+      "votes": 5754,
+      "minutes": 3412,
+      "platforms": [
+        "win"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ],
+      "tags": [
+        "奇幻",
+        "校园",
+        "多结局",
+        "恋爱"
+      ],
+      "cover": "https://t.vndb.org/cv.t/29/79729.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v17",
+      "title": "时空轮回",
+      "orig": "Ever17 -the out of infinity-",
+      "latin": "Ever17 -the out of infinity-",
+      "dev": "KID / SDR Project",
+      "released": "2002-08-29",
+      "rating": 84.5,
+      "votes": 8900,
+      "minutes": 1980,
+      "platforms": [
+        "win",
+        "lin",
+        "mac",
+        "ios",
+        "and",
+        "psp",
+        "ps2",
+        "drc",
+        "vnd",
+        "web",
+        "mob"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "ru",
+        "uk",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "悬疑",
+        "喜剧",
+        "成年主角",
+        "剧情",
+        "多结局",
+        "生死",
+        "恋爱"
+      ],
+      "cover": "https://t.vndb.org/cv.t/12/79412.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v26987",
+      "title": "白日梦的构想图",
+      "orig": "白昼夢の青写真",
+      "latin": "Hakuchuumu no Aojashin",
+      "dev": "Laplacian",
+      "released": "2020-09-25",
+      "rating": 84.7,
+      "votes": 2348,
+      "minutes": 1925,
+      "platforms": [
+        "win",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "ko",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "科幻",
+        "成年主角"
+      ],
+      "cover": "https://t.vndb.org/cv.t/17/85317.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v18160",
+      "title": "Collar x Malice",
+      "orig": "Collar x Malice",
+      "latin": "Collar x Malice",
+      "dev": "Otomate / Design Factory Co., Ltd.",
+      "released": "2016-08-18",
+      "rating": 82,
+      "votes": 1532,
+      "minutes": 3300,
+      "platforms": [
+        "win",
+        "ios",
+        "and",
+        "psv",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "ru",
+        "vi",
+        "zh-Hant"
+      ],
+      "tags": [
+        "悬疑",
+        "女性主角",
+        "成年主角",
+        "犯罪",
+        "乙女",
+        "恋爱"
+      ],
+      "cover": "https://t.vndb.org/cv.t/00/91400.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v751",
+      "title": "Rewrite",
+      "orig": "Rewrite",
+      "latin": "Rewrite",
+      "dev": "Key",
+      "released": "2011-06-24",
+      "rating": 85.3,
+      "votes": 8583,
+      "minutes": 4666,
+      "platforms": [
+        "win",
+        "and",
+        "psp",
+        "ps3",
+        "ps4",
+        "psv"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "it",
+        "ja",
+        "ko",
+        "pt-br",
+        "ru",
+        "vi",
+        "zh-Hans"
+      ],
+      "tags": [
+        "悬疑",
+        "恋爱",
+        "喜剧",
+        "剧情",
+        "多结局"
+      ],
+      "cover": "https://t.vndb.org/cv.t/05/75905.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v50283",
+      "title": "魔法少女的魔女审判",
+      "orig": "魔法少女ノ魔女裁判",
+      "latin": "Mahou Shoujo no Majo Saiban",
+      "dev": "Re,AER LLC. / Acacia",
+      "released": "2025-07-18",
+      "rating": 83.5,
+      "votes": 1406,
+      "minutes": 1920,
+      "platforms": [
+        "win",
+        "mac",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "ko",
+        "pt-br",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "女性主角",
+        "多结局",
+        "生死",
+        "恐怖"
+      ],
+      "cover": "https://t.vndb.org/cv.t/34/100334.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v38",
+      "title": "交响乐之雨",
+      "orig": "シンフォニック＝レイン",
+      "latin": "Symphonic Rain",
+      "dev": "Kuroneko-san Team",
+      "released": "2004-03-26",
+      "rating": 81.4,
+      "votes": 2468,
+      "minutes": 1950,
+      "platforms": [
+        "win",
+        "swi",
+        "web"
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "ko",
+        "ru",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "tags": [
+        "校园",
+        "恋爱",
+        "剧情",
+        "多结局"
+      ],
+      "cover": "https://t.vndb.org/cv.t/35/87335.jpg",
+      "sexual": 0,
+      "violence": 0
+    },
+    {
+      "id": "v15395",
+      "title": "FLOWERS 夏篇",
+      "orig": "FLOWERS -Le volume sur été-",
+      "latin": "FLOWERS -Le volume sur été-",
+      "dev": "Innocent Grey",
+      "released": "2015-04-17",
+      "rating": 83.2,
+      "votes": 1184,
+      "minutes": 975,
+      "platforms": [
+        "win",
+        "and",
+        "psp",
+        "ps4",
+        "psv",
+        "swi"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "ru",
+        "zh-Hans"
+      ],
+      "tags": [
+        "恋爱",
+        "百合",
+        "女性主角"
+      ],
+      "cover": "https://t.vndb.org/cv.t/80/77880.jpg",
+      "sexual": 0,
+      "violence": 0
+    }
+  ]
+}

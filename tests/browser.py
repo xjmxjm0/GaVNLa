@@ -1,0 +1,97 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+from os import environ
+out=Path('output/playwright')
+out.mkdir(parents=True,exist_ok=True)
+assert Path('public/app.js').exists(), 'No compiled site'
+base='http://127.0.0.1:'+environ.get('AOSORA_PORT','24680')+'/'
+with sync_playwright() as pw:
+    b=pw.chromium.launch(channel='chrome',headless=True)
+    p=b.new_page(viewport={'width':1440,'height':920})
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.on('console',lambda e:errors.append(e.text[:160]) if e.type=='error' and 'Failed to load resource' not in e.text else None)
+    p.set_default_timeout(20000)
+    expect.set_options(timeout=24000)
+    def click(selector):p.locator(selector).first.click()
+    def shot(name):
+        p.wait_for_timeout(400)
+        p.screenshot(path=out/('live-'+name+'.png'))
+    def goto(page):
+        click('[data-nav="'+page+'"]:visible')
+    p.goto(base)
+    expect(p.locator('.ao-grid .ao-book').first).to_be_visible()
+    expect(p.locator('[data-connected=yes]')).to_have_count(1)
+    expect(p.locator('.frontgrid .ao-book')).to_have_count(6)
+    expect(p.locator('.frontgrid [data-open] img').first).to_have_js_property('complete',True,timeout=15000)
+    assert p.locator('.frontgrid [data-open] img').first.evaluate('e=>e.naturalWidth>0')
+    assert p.locator('.coverstage [data-cover]').count()==3
+    shot('home')
+    click('[aria-label="切换沉浸模式"]')
+    expect(p.locator('.night')).to_be_visible()
+    shot('night')
+    click('[aria-label="退出沉浸模式"]')
+    goto('hot')
+    expect(p.locator('.rankrow').first).to_be_visible()
+    shot('hot')
+    click('.inkfilters [data-filtertag="g96"]')
+    click('.inkfilters [data-filtertag="g7"]')
+    click('.inkfilters [data-filtertag="g7"]')
+    click('.inkfilters [data-pick="zh-Hans"]')
+    click('.inkfilters [data-pick="win"]')
+    assert p.locator('[data-pick=win]').bounding_box()['height'] < 40
+    p.get_by_label('最低评分',exact=True).fill('7.5')
+    click('[data-apply]')
+    expect(p.locator('.rankrow').first).to_be_visible()
+    expect(p.locator('.conditions')).to_contain_text('排除 恐怖')
+    shot('filtered')
+    goto('top')
+    expect(p.locator('.conditions')).to_contain_text('恋爱')
+    expect(p.locator('.rankrow').first).to_be_visible()
+    click('[data-preset-save]')
+    p.get_by_placeholder('筛选方案名').fill('中文恋爱')
+    click('[data-preset-confirm]')
+    goto('tags')
+    expect(p.locator('.conditions')).to_contain_text('Windows')
+    click('[data-clear]')
+    expect(p.locator('.genreresults .genrelink').first).to_be_visible()
+    p.get_by_label('已保存的筛选').select_option(label='中文恋爱')
+    expect(p.locator('.conditions')).to_contain_text('排除 恐怖')
+    click('[data-clear]')
+    p.get_by_role('searchbox').first.fill('命运石之门')
+    p.get_by_role('searchbox').first.press('Enter')
+    expect(p.locator('.rankrow').first).to_contain_text('命运石之门')
+    click('.rankrow [data-open=v2002]')
+    expect(p.locator('.details h1')).to_contain_text('命运石之门')
+    expect(p.locator('.details a[href="https://vndb.org/v2002"]').first).to_have_attribute('target','_blank')
+    shot('detail')
+    click('.details [aria-label="加入书架"]')
+    click('[data-tab=release]')
+    expect(p.locator('.entityrow').first).to_be_visible()
+    click('[data-tab=character]')
+    expect(p.locator('.entityrow').first).to_be_visible()
+    goto('shelf')
+    expect(p.get_by_text('命运石之门',exact=True).first).to_be_visible()
+    p.reload()
+    expect(p.get_by_text('命运石之门',exact=True).first).to_be_visible()
+    goto('home')
+    click('[aria-label="自定义外观"]:visible')
+    p.locator('input[type=file][accept^="image"]').first.set_input_files('preview/assets/umi.png')
+    expect(p.locator('.ao-banner .scene')).to_have_attribute('src',__import__('re').compile('blob:.*'))
+    p.keyboard.press('Escape')
+    p.reload()
+    expect(p.locator('.ao-banner .scene')).to_have_attribute('src',__import__('re').compile('blob:.*'))
+    for width in (1100,768,390,320):
+        p.set_viewport_size({'width':width,'height':880})
+        for page in ('home','top'):
+            p.goto(base+'#'+page)
+            expect(p.locator('.ao-shell')).to_be_visible()
+            shot(page+str(width))
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), (page,width)
+            if page=='home':
+                assert p.locator('.ao-banner').bounding_box()['y']<180
+            else:
+                assert p.locator('.rankrow .titlecell').first.bounding_box()['width']>110
+    assert not errors,errors
+    print('PASS home, immersive, filter carryover, include/exclude, presets, online search, releases, characters, bookmark, wallpaper, responsive widths')
+    b.close()
