@@ -2,6 +2,7 @@ import React,{useMemo,useState} from 'react';
 import {MessagesSquare,Bookmark,BookmarkCheck,RefreshCw,MessageCircle,ArrowUpRight,Newspaper} from 'lucide-react';
 import {persistent,useData} from './api.js';
 import {useApp,Translation,AutoText,Status,External} from './ui.jsx';
+import {threadDigest} from './read-public.mjs';
 import {Board,ForumThread,topicId} from './Discussion.jsx';
 
 const feeds={posts:'最新讨论',boards:'全部主题',announcements:'站务公告',saved:'我的收藏'};
@@ -50,14 +51,14 @@ export default function Forum(){
  const [saved,save]=persistent('posts',[]),[input,type]=useState('');
  const feed=Object.hasOwn(feeds,r.feed)?r.feed:'posts',local=feed==='saved',browse=feed==='boards';
  const board=Object.hasOwn(boards,r.board)?r.board:'all',target=topicId(input);
- const state=useData(local||browse||r.topic?null:{kind:'forum',body:{feed}});
+ const state=useData(local||browse||r.topic&&!window.gaAndroid?null:{kind:'forum',body:{feed}});
  const records=useMemo(()=>state.data?entries(state.data.xml):[],[state.data]);
  const rows=(local?saved:records||[]).filter(p=>[p.title,p.author,p.text,p.id].join(' ').toLowerCase().includes(input.trim().toLowerCase()));
  function toggle(p,marked){
   save(old=>marked?old.filter(v=>v.id!==p.id):[p,...old]);
   toast(marked?'已取消收藏':'帖子摘要已保存在本机');
  }
- if(r.topic)return <section className="sheet forum"><ForumThread/></section>;
+ if(r.topic)return <section className="sheet forum"><ForumThread digest={window.gaAndroid?threadDigest(local?saved:records,r.topic):[]}/></section>;
  return <section className="sheet forum">
   <div className="sheettitle"><h1><MessagesSquare/>讨论区</h1>
    <External id={'t/'+(browse&&board==='db'?'db':'ge')+'/new'} label="去原站发帖"/></div>

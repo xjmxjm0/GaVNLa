@@ -6,6 +6,7 @@ import {useData} from './api.js';
 import {Relations,ResultRows,Linked} from './Library.jsx';
 import {RecordEditor} from './Personal.jsx';
 import {NovelDiscussion} from './Discussion.jsx';
+import {ProducerRelations,ProducerExplorer} from './ProducerRelations.jsx';
 
 function Outlets({b}){
  return <div className="linkcloud external-links">{b.extlinks?.map((l,i)=><External key={i} url={l.url} label={l.label}/>)}</div>
@@ -84,6 +85,7 @@ function Entity({b,kind}){
  return <div className="entitybody">{kind==='character'&&<div className="characterhero"><Cover b={b}/></div>}
  <h1>{kind==='quote'?'台词':bookTitle(b)}</h1><p>{[b.title,b.name,b.original,b.alttitle].filter(x=>x&&x!==bookTitle(b)).join(' / ')}</p>
  <Info items={[...items,['别名',b.aliases?.map(v=>v.name||v).join('、')]]}/>
+ {kind==='producer'&&<ProducerRelations id={b.id}/>}
  <Translation content={b.description||b.notes||b.quote} source={kind==='quote'&&/[\u3040-\u30ff]/.test(b.quote)?'ja':'en'}/>
  {b.vns?.length>0&&<><h2>相关作品</h2><Relations rows={b.vns} role/></>}
  {kind==='quote'&&<Relations rows={[b.vn,b.character].filter(Boolean)}/>}
@@ -98,9 +100,11 @@ function Entity({b,kind}){
 }
 export default function Detail(){
  const {r,close,remember,brandName}=useApp(),kind=kindFor(r.id);
- const state=useData(detailQuery(kind,r.id)),b=state.data?.results[0];
+ const graph=kind==='producer'&&!!r.graph;
+ const state=useData(graph?null:detailQuery(kind,r.id)),b=state.data?.results[0];
  useEffect(()=>{if(b&&kind==='vn')remember(b)},[b]);
- useEffect(()=>{document.title=(b?bookTitle(b):r.id)+' · '+brandName},[b,r.id,brandName]);
+ useEffect(()=>{document.title=(graph?'厂商关系图 · '+r.id:b?bookTitle(b):r.id)+' · '+brandName},[b,r.id,brandName,graph]);
+ if(graph)return <ProducerExplorer/>;
  return <section className="sheet details">
  <div className="trail"><button onClick={close}><ArrowLeft/>返回</button><span>{entities[kind]}　{r.id}</span><External id={r.id} label="在 VNDB 打开"/></div>
  <Status state={state} empty="VNDB 没有找到这个编号。">{b&&(kind==='vn'?<Novel b={b}/>:<Entity b={b} kind={kind}/>)}</Status></section>

@@ -6,6 +6,13 @@ __pycache__/
 .env
 .env.*
 *.pem
+*.p12
+*.jks
+*.keystore
+*.pass
+*.apk
+*.aab
+*.idsig
 *.key
 *.log
 *.zip

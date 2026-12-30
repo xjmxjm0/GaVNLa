@@ -2,6 +2,17 @@
 
 旮VN旯是一个运行在本机的非官方 VNDB 中文客户端。可以按题材、评分、平台和汉化情况挑选视觉小说，阅读作品评论和讨论，整理个人书架。无需账号即可浏览公开资料。
 
+## 下载
+
+| 平台 | 安装包 | 运行要求 |
+| --- | --- | --- |
+| Windows 本地网页版 | [下载 v1.1.0 ZIP](https://github.com/xjmxjm0/GaVNLa/releases/download/v1.1.0/GaVNLa-1.1.0-Windows.zip) | Node.js 22 或更高版本 |
+| Android 试用版 | [下载 v0.2.0 APK](https://github.com/xjmxjm0/GaVNLa/releases/download/v1.1.0/GaVNLa-0.2.0.apk) | Android 8.0 或更高版本，建议更新系统 WebView |
+
+两个版本都能查厂商关系。在首页搜索框输入 `p24/rg` 试试 Key 的关系图。安卓端也可从「资料库 → 厂商关系图」离线搜索，点节点预览，双指缩放，左右滑动翻页。
+
+Android 下载后用文件管理器打开 APK。如果安装过同一签名的 0.1.0 试用版，请直接覆盖更新。书架保存在各自设备上，可以导出 JSON 备份，在另一台设备上合并。详见 [Android 使用说明](https://github.com/xjmxjm0/GaVNLa/blob/v1.1.0/android/README.md)。
+
 ## Windows 快速开始
 
 1. 安装 [Node.js](https://nodejs.org/) 22 或更高版本。阅读论坛全文还需要 Chrome 或 Edge。
@@ -22,7 +33,7 @@ npm start
 
 Windows 上也可以在安装依赖后运行 `pwsh -File tools/build.ps1`，同时构建网页和启动器。源码包不包含编译产物。网页依赖本机 Node.js 服务，请通过本机地址访问。
 
-## 本次更新
+## 网页版功能
 
 - 首页「每日封面」按电脑的本地日期更新。每天第一次联网打开首页时，在 VNDB 当前作品编号范围内随机抽取 256 个不同编号，查询至少有 10 票的作品。优先展示竖版清晰、有中文标题、票数和评分较高的作品。三张主封面会避开最近展示的 21 张封面，并使用更严格的图片筛选。下方「精选」从同批候选中另选作品。
 - 点两侧封面或箭头切换，点中间封面进入详情。「重抽」重新抽取当天的组合，结果保存在当前浏览器，刷新、切换深浅模式和打开新标签页会使用同一组。网页一直开着时过零点自动换组，电脑休眠后回到页面也会检查日期。
@@ -37,6 +48,15 @@ Windows 上也可以在安装依赖后运行 `pwsh -File tools/build.ps1`，同�
 - 论坛全文由本机 Chrome 或 Edge 的临时独立会话按需读取。首次打开可能需要几秒钟，空闲 90 秒后会话关闭。公开页面缓存五分钟，只有可公开访问的内容。阅读视图以文字为主，投票组件、外部嵌入和图片不在正文中还原。原站页面结构或访问规则改变时可能暂时无法读取。不会把浏览器账号和 VNDB 令牌交给阅读器。
 - 「书角」主题使用纸白、墨黑和朱红，默认保留自选强调色。侧栏的半透明选框滑动时菜单文字固定。鼠标放在右侧速览内可独立滚动，点「查看原图」可放大，按 Esc 退出。
 - 默认显示较低敏感度的封面。对分值达到 1 的封面，可以单独点「显示封面」。外观设置中可更改名称、调整遮挡和剧透选项。作品截图仍按更严格的阈值过滤。
+
+## 厂商关系图
+
+在「资料库 → 制作商」搜索名称，点结果旁的「关系图」，也可以在厂商详情页查看直接关系。顶栏支持输入 `p24/rg`，或粘贴原站的厂商关系图链接。可从 [Key 的关系图](http://127.0.0.1:24680/#p24/rg) 开始。
+
+- 「直接关系」以中间的厂商为参照，标明母公司、子公司、母品牌、子品牌、源自、衍生、前身和后继。点旁边的卡片切换中心。上方路径显示从起点到当前厂商的一条最短路径，每段关系均从左向右读。
+- 「全网概览」显示沿关系能到达的所有厂商。拖动平移、滚轮缩放，悬停可高亮路径。侧栏支持名称、原名、别名和完整的 `p` 编号。选中后可跳转到厂商资料或开发作品。
+- 关系索引取自 [VNDB 公开数据库](https://dl.vndb.org/dump/) 中的 `producers` 和 `producers_relations`。保留关联厂商的编号、名称、别名、类型、语言及去重后的关系。索引日期显示在关系图标题旁，原站的新编辑会在下次更新索引后反映。资料与作品照常通过 Kana 查询。
+- 随附的 `public/producer-relations.json` 是按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供的派生数据库，单项内容沿用 [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/)。见 [VNDB 数据许可](https://vndb.org/d17)。维护者可用 Python 3.14 执行 `python tools/producer_index.py` 更新数据，也可用 `--archive` 指定本地官方 `.tar.zst` 文件，完成后刷新页面。普通使用无需安装 Python。
 
 ## 找作品
 
@@ -72,5 +92,6 @@ Windows 上也可以在安装依赖后运行 `pwsh -File tools/build.ps1`，同�
 - `npm run build:preview` 可重新生成早期的离线布局样例。正式版功能以本地服务为准。
 - 运行 `node tools/identity.mjs 3` 设置「书角」标志，`python tools/icon.py` 输出多尺寸 ICO。修改图标后需重新构建启动器。
 - 本地测试用 `npm test`。只读联网检查用 `npm run test:live`。启动服务后可运行 `python tests/browser.py`、`python tests/extra.py`、`python tests/upgrades.py`、`python tests/motion.py` 和 `python tests/continuity.py`。需安装 Python Playwright 与 Chrome。`extra.py` 会使用少量 MyMemory 免费翻译额度，浏览器测试使用独立的临时配置，不改动实际用户账户。
+- `python -X utf8 tests/producer.py` 检查制作商查询、关系图、路径定位、缩放、明暗主题、窄屏和索引重试。
 - `python -X utf8 tests/reader.py` 检查滚轮、封面、翻译缓存、作品讨论和论坛全文，`python -X utf8 tests/reading_flow.py` 检查选框运动、跨页楼层及真实 MyMemory 翻译。后者也会消耗少量免费翻译额度。页面解析单测使用本机 Chrome。
 - `python -X utf8 tests/daily.py` 和 `python -X utf8 tests/daily_clock.py` 检查长标题、不同屏宽、换日与离线恢复。`python -X utf8 tests/daily_live.py` 在临时浏览器中实测 VNDB 抽取、缓存与重抽。

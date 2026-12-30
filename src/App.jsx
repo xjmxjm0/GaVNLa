@@ -14,19 +14,34 @@ import Detail from './Detail.jsx';
 import Library from './Library.jsx';
 import Forum from './Forum.jsx';
 import {topicId} from './Discussion.jsx';
+import {graphId} from './producer-graph.mjs';
 import {Personal,Preferences} from './Personal.jsx';
 import './style.css';
 import './responsive.css';
 import './continuity.css';
 import './reader.css';
 import './daily.css';
+import './producer.css';
+import {PhoneBar,PhoneTabs,PhoneMenu} from '../android/Phone.jsx';
+const phone=typeof __PHONE__!=='undefined'&&__PHONE__;
 
 const pages={home:['发现',Compass],hot:['热门作品',Flame],top:['排行榜',Trophy],tags:['分类浏览',LayoutGrid],search:['高级搜索',SearchCheck],date:['发售日历',CalendarDays],library:['资料库',LibraryBig],forum:['讨论区',MessagesSquare],shelf:['我的书架',Bookmark],history:['浏览历史',History],cloud:['VNDB 列表',Cloud]};
 const searching=['hot','top','tags','search'];
 let queuedChange;
-function animate(change){
+function animate(change,back=false){
+ // Keep the handset navigation bar live while only the page moves.
+ if(phone&&!document.documentElement.classList.contains('mode-change')){
+  flushSync(change);
+  if(!document.hidden&&document.documentElement.dataset.quiet!=='on'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const page=document.querySelector('#sky .pagebody');
+   page?.getAnimations().filter(a=>a.id==='phone-page').forEach(a=>a.cancel());
+   page?.animate([{opacity:.36,transform:'translateX('+(back?-13:16)+'px)'},{opacity:1,transform:'translateX(0)'}],
+    {id:'phone-page',duration:260,easing:'cubic-bezier(.2,.84,.22,1)'});
+  }
+  return;
+ }
  if(queuedChange){queuedChange=change;return}
- if(!document.hidden&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(!document.hidden&&!(phone&&document.documentElement.dataset.quiet==='on')&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   queuedChange=change;
   const transition=document.startViewTransition(()=>{
    const next=queuedChange;queuedChange=null;
@@ -37,6 +52,7 @@ function animate(change){
   transition.ready.catch(e=>{
    if(!['AbortError','TimeoutError'].includes(e.name))throw e;
   }).finally(()=>clearTimeout(deadline));
+  return transition;
  }else change();
 }
 export const defaults={night:false,dayBg:'auto',nightBg:'auto',paper:false,shade:8,blur:0,corners:13,accent:'',grid:false,per:18,quick:true,hover:true,categories:true,safe:true,spoilers:false,engine:'free',deepseek:'deepseek-flash',ollama:'qwen2.5:7b',narrow:false};
@@ -91,7 +107,7 @@ function App(){
    }
    dialog('');toggle(false);if(up)window.scrollTo(0,0);
   };
-  if(next.page!==r.page||next.id!==r.id||next.topic!==r.topic)animate(change);else change();
+  if(next.page!==r.page||next.id!==r.id||next.topic!==r.topic||!!next.graph!==!!r.graph)animate(change);else change();
  }
  function target(page){
   if(searching.includes(page)){
@@ -101,8 +117,8 @@ function App(){
   return {page};
  }
  const nav=page=>go(target(page));
- const open=id=>{if(kindFor(id))go({...r,id,tab:undefined,sub:undefined,topic:undefined,tp:undefined,floor:undefined,bp:undefined,rp:undefined,discuss:undefined})};
- const close=()=>{if(history.state?.inside)history.back();else go({...r,id:undefined,tab:undefined})};
+ const open=id=>{if(kindFor(id))go({...r,id,graph:undefined,tab:undefined,sub:undefined,topic:undefined,tp:undefined,floor:undefined,bp:undefined,rp:undefined,discuss:undefined})};
+ const close=()=>{if(history.state?.inside)history.back();else go({...r,id:undefined,graph:undefined,tab:undefined})};
  const save=(b,value)=>{
   const next={...shelf};
   if(value){
@@ -126,14 +142,15 @@ function App(){
   const initial=parseRoute();
   if(routeLink(initial)!==routeLink(r))route(initial);
   db('get','wall').then(blob=>{if(blob)wallpaper(URL.createObjectURL(blob))}).catch(()=>{});
-  const pop=()=>{const next=parseRoute();animate(()=>{route(next);dialog('');toggle(false)})};
+  const pop=()=>{const next=parseRoute();animate(()=>{route(next);dialog('');toggle(false)},true)};
   const key=e=>{
    if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();search.current?.focus()}
    if(e.key==='Escape'){toggle(false);dialog('')}
   };
   window.addEventListener('popstate',pop);window.addEventListener('keydown',key);
-  const ping=()=>fetch('/api/ping').catch(()=>{});ping();
-  const handle=setInterval(ping,55000);
+  const ping=()=>fetch('/api/ping').catch(()=>{});
+  if(!phone)ping();
+  const handle=phone?null:setInterval(ping,55000);
   return()=>{window.removeEventListener('popstate',pop);window.removeEventListener('keydown',key);clearInterval(handle)};
  },[]);
  async function random(){
@@ -146,7 +163,9 @@ function App(){
   }catch(e){toast(e.message)}finally{spin(false)}
  }
  function submit(e){
-  e.preventDefault();const q=search.current.value.trim(),id=identify(q);
+  e.preventDefault();if(phone)search.current.blur();const q=search.current.value.trim(),id=identify(q);
+  const graph=graphId(q);
+  if(graph){go({page:'library',kind:'producer',id:graph,graph});return}
   if(topicId(q)){go({page:'forum',...topicId(q)});return}
   if(id&&kindFor(id)){open(id);return}
   const tag=Object.entries(tags).find(([,v])=>q===v);
@@ -160,6 +179,7 @@ function App(){
  }
  const brand=<a href="#home" data-nav="home" className="brand" aria-label={brandName+'首页'} onClick={e=>{e.preventDefault();nav('home')}}><img src="/icon.svg" className="aomark" alt=""/>{brandName==='旮VN旯'?<img src="/wordmark.svg" className="wordmark" alt={brandName}/>:<b>{brandName}</b>}</a>;
  const looks=<button onClick={()=>dialog('appearance')} className="looks" aria-label="自定义外观" title="自定义外观"><Palette/><span>自定义外观</span></button>;
+ useLayoutEffect(()=>{if(phone){document.documentElement.dataset.quiet=prefs.quiet?'on':'off';window.gaAndroid?.bars(night)}},[night,prefs.quiet]);
  const mode=night?'退出沉浸模式':'切换沉浸模式';
  const settings=<button aria-label="翻译与账号" title="翻译与账号" onClick={()=>dialog('settings')} className="settingslink"><Settings2/><span>翻译与账号</span></button>;
  const toolbar=<header className="ao-bar"><button className="hamburger" aria-label="导航菜单" onClick={()=>toggle(!menu)}><Menu/></button>
@@ -175,12 +195,15 @@ function App(){
  {prefs.paper&&!home&&wall&&<img alt="" className={'scene '+background} src={wall}/>}
  <aside className="ao-rail">{brand}<nav><Glass page={r.page}/>{['home','hot','top','tags','search','date','library','forum'].map(k=>link(k))}<div className="railhead">个人空间</div>{['shelf','history','cloud'].map(k=>link(k))}</nav>
  <div className="railend">{looks}{settings}</div></aside>
- <main className="ao-main">{toolbar}
+ <main className="ao-main">
+ {phone?<PhoneBar {...{brand,submit,search,toggleTranslate}} changeMode={()=>animate(()=>setup({night:!night}))} />:toolbar}
  <div className="pagebody" data-page={r.page}>
  {r.id?<Detail key={r.id}/>:home?<Home key={daily.date}/>:searchPage?<Browse/>:r.page==='forum'?<Forum/>:['library','date'].includes(r.page)?<Library key={r.page}/>:<Personal key={r.page}/>}
  </div>
  </main>
- {menu&&<><button className="backdrop" aria-label="关闭菜单" onClick={()=>toggle(false)}/><aside className="morepanel">{brand}{Object.keys(pages).map(k=>link(k))}{looks}{settings}<External label="VNDB 原站"/></aside></>}
+ {phone&&<PhoneTabs menu={menu} toggle={toggle}/>}
+ {phone&&menu&&<PhoneMenu toggle={toggle} random={random} busy={busy}/>}
+ {!phone&&menu&&<><button className="backdrop" aria-label="关闭菜单" onClick={()=>toggle(false)}/><aside className="morepanel">{brand}{Object.keys(pages).map(k=>link(k))}{looks}{settings}<External label="VNDB 原站"/></aside></>}
  {popup&&<Preferences key={popup} type={popup}/>}
  {info&&<div className="notice" role="status">{info}</div>}
  </div></Ctx.Provider>

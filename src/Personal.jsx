@@ -37,11 +37,11 @@ export function Preferences({type}){
  {range('shade','背景遮罩',85,'%')}{range('blur','背景模糊',18,'px')}{range('corners','圆角',24,'px')}
  <h3>强调色</h3><div className="swatches">{['','#2381e8','#146956','#a678e5','#c95487','#c47726'].map(c=><button key={c} aria-label={c||'书角朱红'} style={{background:c||(night?'#ff9680':'#bb3927')}} aria-pressed={p.accent===c} onClick={()=>setup({accent:c})}><Check/></button>)}<input type="color" aria-label="自选颜色" value={p.accent||'#bb3927'} onChange={e=>setup({accent:e.target.value})}/></div>
  <h3>布局与阅读</h3><div className="choices">
- {check('narrow','收起侧栏')}{check('categories','首页分类速览')}{check('grid','结果用封面网格')}{check('quick','右侧作品速览')}{check('hover','悬停更新速览')}{check('safe','遮挡敏感图片')}{check('spoilers','显示剧透信息')}</div>
+ {window.gaAndroid?check('quiet','减少动态效果'):check('narrow','收起侧栏')}{check('categories','首页分类速览')}{check('grid','结果用封面网格')}{window.gaAndroid?check('quick','长按作品速览'):<>{check('quick','右侧作品速览')}{check('hover','悬停更新速览')}</>}{check('safe','遮挡敏感图片')}{check('spoilers','显示剧透信息')}</div>
  <label className="flowlabel">每页作品<select value={p.per} onChange={e=>setup({per:+e.target.value})}>{[12,18,24,36,48].map(n=><option key={n} value={n}>{n} 部</option>)}</select></label>
  <button className="foldlink" onClick={()=>setup({...defaults,brand:'旮VN旯',engine:p.engine,deepseek:p.deepseek,ollama:p.ollama})}>恢复默认外观</button>
  </>:<>
- <h3>中文翻译</h3><div className="toolrow">{Object.entries(engines).map(([k,label])=><button key={k} aria-pressed={p.engine===k} onClick={()=>setup({engine:k})}>{label}</button>)}</div>
+ <h3>中文翻译</h3><div className="toolrow">{Object.entries(engines).filter(([k])=>!window.gaAndroid||['free','deepseek'].includes(k)).map(([k,label])=><button key={k} aria-pressed={p.engine===k} onClick={()=>setup({engine:k})}>{label}</button>)}</div>
  <label className="option"><input type="checkbox" checked={!!p.autoTranslate} onChange={toggleTranslate}/>自动汉化可见的正文与讨论</label>
  <p>开启后，屏幕内的作品资料、评论和论坛内容会自动交给所选引擎，优先读取已有译文。使用在线服务会消耗额度，DeepSeek 可能产生费用。单条仍可切回原文。</p>
  {p.engine==='free'&&<p>免密钥。手动或自动翻译的公开资料会发送给 MyMemory，匿名额度每天 5,000 字符。<External url="https://mymemory.translated.net/doc/usagelimits.php" label="额度说明"/></p>}
@@ -49,7 +49,7 @@ export function Preferences({type}){
  {p.engine==='deepseek'&&<><p>手动或自动翻译时会把正文发送给 DeepSeek，按 API 用量计费。<External url="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" label="查看价格"/></p>
  <label className="configlabel">DeepSeek API 密钥<input type="password" autoComplete="off" placeholder="sk-…" value={apiKey} onChange={e=>setKey(e.target.value)}/></label>{input('deepseek','模型名称')}</>}
  {p.engine==='ollama'&&<><p>使用本机 127.0.0.1:11434，请先运行 Ollama 并下载所选模型。<External url="https://ollama.com/" label="Ollama"/></p>{input('ollama','本地模型名称')}</>}
- <p>译文按引擎、模型及原文缓存在此浏览器。密钥与令牌仅在当前页面内存中，刷新即清空。</p>
+ <p>{window.gaAndroid?'译文缓存在本机。密钥和令牌仅用于本次会话，应用进程结束后需重新输入。':'译文按引擎、模型及原文缓存在此浏览器。密钥与令牌仅在当前页面内存中，刷新即清空。'}</p>
  <h3>VNDB 账户</h3>{account?<><p>{account.username} · {account.id}　{account.permissions.includes('listwrite')?'可更新列表':'只读'}</p><button className="outline" onClick={()=>login(null)}>断开连接</button></>:<>
  <p>不登录即可查资料、使用本地书架。登录后可读取个人列表，写入需 listwrite 权限。<External id="u/tokens" label="生成令牌"/></p>
  <label className="configlabel">VNDB 令牌<input type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)}/></label><button className="outline" disabled={!token.trim()||busy} onClick={connect}>{busy?'正在验证…':'连接 VNDB'}</button></>}
@@ -98,6 +98,10 @@ export function Personal(){
  const history=r.page==='history',cloud=r.page==='cloud';
  const rows=(history?historyList:Object.values(shelf).filter(v=>label==='0'||v.status===label).sort((a,b)=>b.updated-a.updated).map(v=>v.book)).filter(b=>[bookTitle(b),b.title,b.id].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
  function backup(){
+  if(window.gaAndroid){
+   window.gaAndroid.backup({format:1,shelf}).then(()=>toast('书架已导出')).catch(e=>toast(e.message));
+   return;
+  }
   const a=document.createElement('a');a.download='旮VN旯书架.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({format:1,shelf},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  }
  async function restore(e){
@@ -110,7 +114,7 @@ export function Personal(){
   e.target.value='';
  }
  return <section className="sheet"><div className="sheettitle"><h1>{cloud?<Cloud/>:history?<History/>:<Bookmark/>}{cloud?'VNDB 列表':history?'浏览历史':'我的书架'}</h1>
- <small>{cloud?'可查看公开列表或使用令牌登录':'仅保存在此浏览器'}</small>{!history&&!cloud&&<RecommendButton source="shelf"/>}</div>
+ <small>{cloud?'可查看公开列表或使用令牌登录':window.gaAndroid?'仅保存在本机':'仅保存在此浏览器'}</small>{!history&&!cloud&&<RecommendButton source="shelf"/>}</div>
  {!history&&!cloud&&r.recommend&&<Recommendations/>}
  {cloud?<Remote/>:<>
  <div className="toolrow"><input type="search" value={q} placeholder="在记录中搜索" aria-label="搜索记录" onChange={e=>set(e.target.value)}/>

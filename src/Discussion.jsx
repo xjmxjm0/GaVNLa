@@ -35,7 +35,7 @@ function Prose({body,links}){
   }}>{id}</button>)}</div>}
  </>
 }
-function Thread({inNovel}){
+function Thread({inNovel,digest}){
  const {r,go}=useApp(),root=useRef(null),review=r.topic.startsWith('w');
  const state=useData({kind:'read',body:{type:'thread',id:r.topic,page:r.tp||1,post:r.floor}});
  const data=state.data;
@@ -55,6 +55,14 @@ function Thread({inNovel}){
  return <section className="reader threadview" ref={root}>
   <div className="readbar"><button data-reader-back onClick={back}><ArrowLeft/>{review?'返回评论':inNovel?'返回主题':'返回讨论区'}</button>
    <External id={replyUrl} label={review?'去原站评论':'去原站回帖'}/></div>
+  {state.error&&!!digest?.length&&<section className="feed-digest">
+   <h2 className="threadtitle"><AutoText content={digest[0].title}/></h2>
+   <small>以下是订阅中可用的摘要，可能缺少楼层或部分正文。</small>
+   {digest.map(p=><article className="threadpost" key={p.id}>
+    <Credit author={p.author} date={p.date?.slice(0,10)}><span className="floornum">#{p.num||1}</span></Credit>
+    <Prose body={p.text}/>
+   </article>)}
+  </section>}
   <PublicPage state={state}>{data&&<>
    <h2 className="threadtitle"><AutoText content={data.title}/></h2>
    <div className="threadmeta"><MessagesSquare/>{r.topic} · 第 {page} / {data.pages} 页
@@ -71,9 +79,9 @@ function Thread({inNovel}){
   </>}</PublicPage>
  </section>
 }
-export function ForumThread(){
+export function ForumThread({digest}){
  const {r}=useApp();
- return <Thread key={r.topic}/>
+ return <Thread key={r.topic} digest={digest}/>
 }
 const lengths={Short:'短评',Medium:'中评',Long:'长评'};
 function Reviews({id}){

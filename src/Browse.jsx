@@ -7,6 +7,8 @@ import {score} from './domain.mjs';
 import {Filters,Conditions,applied} from './Filters.jsx';
 import {RecommendButton,Recommendations} from './Recommendations.jsx';
 import {Heart,Sparkles,Orbit,GraduationCap,Drama,Smile,Ghost,Trophy,Flame,LayoutGrid} from 'lucide-react';
+import {PhoneBrowse,PhoneResults} from '../android/Phone.jsx';
+const phone=typeof __PHONE__!=='undefined'&&__PHONE__;
 const genres=[Heart,Search,Sparkles,Orbit,GraduationCap,Drama,Smile,Ghost];
 const symbols={top:Trophy,hot:Flame,tags:LayoutGrid,search:Search};
 const headings={hot:'热门作品',top:'作品排行榜',search:'高级搜索',tags:'分类浏览'};
@@ -30,17 +32,18 @@ function Waiting(){
 }
 export default function Browse(){
  const {r,go,open,prefs,setup}=useApp();
- const [show,drawer]=useState(false),[chosen,choose]=useState(''),f=r.f||{},p=r.p||1;
+ const [show,drawer]=useState(phone&&!!r.drawer),[chosen,choose]=useState(''),f=r.f||{},p=r.p||1;
  const query=queryFor({...r,limit:prefs.per});
  const state=useData(query),data=state.data,rows=data?.results||[];
  const b=rows.find(x=>x.id===chosen)||rows[0];
  const sort=query.body.sort,page=r.page,start=(p-1)*prefs.per,Symbol=symbols[page];
- function edit(delta,up=false){choose('');go({...r,p:1,...delta},up)}
+ function edit(delta,up=false){choose('');go({...r,drawer:undefined,p:1,...delta},up)}
  function change(f){edit({f})}
  const sortOptions={...r.q&&!/^v\d+$/i.test(r.q)?{searchrank:'相关度'}:{},rating:'综合评分',votecount:'人气票数',released:'首发日期',title:'名称',id:'收录顺序'};
  return <div className={'database '+(prefs.grid?'asgrid':'')+(!prefs.quick?' noquick':'')}>
  <Filters f={f} change={change} show={show} setShow={drawer}/>
  <section className="midcol">
+ {phone&&<PhoneBrowse {...{page,sort,f,drawer,change,edit,rows,sortOptions}} total={data?.count}/>}
  <div className="boardtitle"><h1><Symbol/>{headings[page]}</h1><span>{data?number(data.count)+' 部作品':''}</span>
  <button className="openfilters" onClick={()=>drawer(true)}><SlidersHorizontal/>筛选 {applied(f).length||''}</button>
  {page==='tags'?<RecommendButton source="tags"/>:<button disabled={!rows.length} title="从当前页随机选一部" onClick={()=>open(rows[Math.floor(Math.random()*rows.length)].id)}><Shuffle/>本页随机</button>}</div>
@@ -59,7 +62,7 @@ export default function Browse(){
  <button aria-label="切换封面和列表" title="切换封面和列表" onClick={()=>setup({grid:!prefs.grid})}>{prefs.grid?<List/>:<Grid2X2/>}</button></div>
  {state.loading?<Waiting/>:<Status state={state}>
  {prefs.grid?<div className="resultsgrid"><Grid rows={rows} start={page==='tags'?0:start+1}/></div>:
- page==='tags'?<div className="genreresults">{rows.map(v=><GenreCard key={v.id} v={v} choose={choose} active={v.id===b?.id&&prefs.quick}/>)}</div>:<>
+ page==='tags'?<div className="genreresults">{rows.map(v=><GenreCard key={v.id} v={v} choose={choose} active={v.id===b?.id&&prefs.quick}/>)}</div>:phone?<PhoneResults {...{rows,start,page}}/>:<>
  <div className="tablehead rankline"><span>#</span><span>作品名称</span><span className="when">发行日期</span><span className="votes">投票数</span><span>评分</span><span/></div>
  {rows.map((v,i)=><div key={v.id} className={'rankline rankrow '+(v.id===b?.id?'isrow':'')} onMouseEnter={()=>{if(prefs.hover)choose(v.id)}}>
  <span className="ranknum">{page==='top'&&start+i<3?<b className={'medal place'+(start+i+1)}>{start+i+1}</b>:String(start+i+1).padStart(2,'0')}</span>
@@ -70,6 +73,6 @@ export default function Browse(){
  </Status>}
  {data&&!rows.length&&<button className="wide-link" onClick={()=>go({page})}>重置查询</button>}
  </section>
- {prefs.quick&&!prefs.grid&&<aside className="quickinfo" key={b?.id} tabIndex={0} aria-label="作品速览"><Quick b={b}/></aside>}
+ {!phone&&prefs.quick&&!prefs.grid&&<aside className="quickinfo" key={b?.id} tabIndex={0} aria-label="作品速览"><Quick b={b}/></aside>}
  </div>
 }

@@ -146,7 +146,7 @@ export function Filters({f,change,show,setShow}){
  return <>
  {show&&<button className="backdrop" aria-label="关闭筛选" onClick={closeDrawer}/>}
  <aside ref={panel} className={'inkfilters '+(show?'opened':'')} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing&&e.target.tagName==='INPUT'){e.preventDefault();commit()}}}>
- <div className="filtertitle"><SlidersHorizontal/>筛选条件<button onClick={clear}><RotateCcw/>重置</button></div>
+ <div className="filtertitle"><SlidersHorizontal/>筛选条件<button onClick={clear}><RotateCcw/>重置</button>{window.gaAndroid&&<button aria-label="收起筛选" onClick={closeDrawer}><X/></button>}</div>
  <div className="presetrow">
  <select aria-label="已保存的筛选" value="" onChange={e=>{const v=JSON.parse(e.target.value);set(v);change(v);closeDrawer()}}>
  <option value="">常用筛选</option>{presets.map(x=><option key={x.name} value={JSON.stringify(x.f)}>{x.name}</option>)}
@@ -157,7 +157,7 @@ export function Filters({f,change,show,setShow}){
  </select><button data-preset-save title="保存或管理筛选" aria-label="保存或管理筛选" disabled={!!err} onClick={()=>save(true)}><Save/></button></div>
  <div className="filterpart">
  <h3>分类标签 <button className="matchkind" onClick={()=>setOne('any',!draft.any)}>{draft.any?'满足任一':'同时满足'} ⇄</button></h3>
- <small>依次点击包含、排除、清除。右键直接排除。</small>
+ <small>依次点击包含、排除、清除。{!window.gaAndroid&&'右键直接排除。'}</small>
  <TagLookup f={draft} pick={pick}/>
  </div>
  {multi('发行语言','lang',languages,4)}

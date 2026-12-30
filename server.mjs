@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {services} from './services.mjs';
 
-const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp'};
+const types={json:'application/json; charset=utf-8',html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp'};
 export function createServer(){
  const svc=services();
  const server=http.createServer(async(req,res)=>{
@@ -23,7 +23,7 @@ export function createServer(){
    if(req.method==='GET'){
     if(path==='/api/ping'){server.lastPing=Date.now();return reply(200,{name:'aosora-vndb'})}
     const file=path==='/'?'/index.html':path;
-    if(!/^\/(app\.(js|css)|index\.html|icon\.svg|wordmark\.svg|day\.webp|night\.webp|covers\/v[0-9]+\.jpg)$/.test(file))return reply(404,{error:'没有此文件'});
+    if(!/^\/(app\.(js|css)|index\.html|producer-relations\.json|icon\.svg|wordmark\.svg|day\.webp|night\.webp|covers\/v[0-9]+\.jpg)$/.test(file))return reply(404,{error:'没有此文件'});
     const bytes=await readFile(new URL('./public'+file,import.meta.url));
     res.writeHead(200,{'Content-Type':types[file.split('.').at(-1)],'Cache-Control':/\.(webp|jpg)$/.test(file)?'private,max-age=86400':'no-cache'});
     res.end(bytes);return;

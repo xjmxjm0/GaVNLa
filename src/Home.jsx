@@ -4,6 +4,7 @@ import {load,useData} from './api.js';
 import {queryFor,tags,duration,chinese,platforms} from './domain.mjs';
 import {copy,fallback} from './editorial.js';
 import {useApp,Grid,Rating,Mark,bookTitle,Status,number} from './ui.jsx';
+import {PhoneDaily} from '../android/Phone.jsx';
 import {coverURL} from './useDaily.js';
 const icons=[Heart,Search,Sparkles,Orbit,GraduationCap,Drama,Smile,Ghost];
 const localTitles=new Map(fallback.map(b=>[b.id,b.title]));
@@ -74,7 +75,9 @@ export default function Home(){
  const batch=batches[type];
  const extra=useData(type==='picks'||batch?null:queryFor({page:type,limit:24,sort:type==='fresh'?'released':undefined,f:type==='fresh'?{period:90}:{}}));
  const rows=batch?.rows||(type==='picks'?daily.picks:extra.data?.results||[]);
- const shown=[...rows.slice(offset),...rows.slice(0,offset)].slice(0,night?7:6);
+ const phone=typeof __PHONE__!=='undefined'&&__PHONE__;
+ const count=night&&!phone?7:6;
+ const shown=[...rows.slice(offset),...rows.slice(0,offset)].slice(0,count);
  async function refresh(){
   spin(true);
   try{
@@ -91,15 +94,19 @@ export default function Home(){
    move(0);
   }catch(e){toast(e.message)}finally{spin(false)}
  }
- const advance=n=>move(o=>(o+rows.length+n*(night?7:6))%rows.length);
+ const advance=n=>move(o=>(o+rows.length+n*count)%rows.length);
  return <>
- <DailyCover/>
+ {phone?<PhoneDaily/>:<DailyCover/>}
  <section className="aoshelf"><div className="shelftitle"><h2>{night?<Sparkles/>:<Flame/>}热门精选</h2>
  <div className="subnav">{[['picks','精选'],['hot','人气'],['top','高分'],['fresh','新作']].map(([key,v])=><button className="navitem" aria-pressed={type===key} key={key} onClick={()=>{move(0);select(key)}}>{v}</button>)}</div>
  <div className="arrows"><button className="refreshpicks" aria-label="刷新热门精选" title="从 VNDB 换一批新作品" onClick={refresh} disabled={busy||extra.loading}><RefreshCw className={busy?'spin':''}/><span>换一批</span></button>
  <button aria-label="上一组" disabled={busy||!rows.length} onClick={()=>advance(-1)}><ChevronLeft/></button><button aria-label="下一组" disabled={busy||!rows.length} onClick={()=>advance(1)}><ChevronRight/></button></div></div>
  {daily.error&&type==='picks'&&!batch&&<div className="warn">暂时未能抽取在线封面，正在展示本地精选。<button onClick={daily.redraw} disabled={daily.pending}>重新加载</button></div>}
- <Status state={extra}><Grid key={type+':'+batch?.page+':'+offset} rows={shown} front/></Status></section>
+ <Status state={extra}><Grid key={type+':'+batch?.page+':'+offset} rows={shown} front/></Status>
+ {phone&&rows.length>count&&<div className="ph-pick-pages">
+  <button disabled={busy} onClick={()=>advance(-1)}><ChevronLeft/>上一组</button>
+  <button disabled={busy} onClick={()=>advance(1)}>下一组<ChevronRight/></button>
+ </div>}</section>
  {prefs.categories&&<section className="quick"><div className="shelftitle"><h2><Shapes/>分类速览</h2><button onClick={()=>nav('tags')}>全部分类<ChevronRight/></button></div>
  <div className="categories">{Object.entries(tags).slice(0,8).map(([id,n],i)=>{const Icon=icons[i];return <button key={id} onClick={()=>go({page:'tags',f:{tags:{[id]:1}}})}><Icon/>{n}</button>})}</div></section>}
  <div className="sourcefoot" data-connected={daily.live?'yes':'no'}>{daily.live?'VNDB · 今日随机精选':daily.error?'本地备用数据':'正在连接 VNDB'}{stats.data?' · '+number(stats.data.vn)+' 部作品 · '+number(stats.data.releases)+' 个发行版':''}<button onClick={()=>nav('library')}>浏览资料库<ChevronRight/></button></div>

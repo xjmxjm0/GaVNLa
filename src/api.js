@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 export async function send(endpoint,data){
+ if(globalThis.gaAndroid)return globalThis.gaAndroid.send(endpoint,data);
  let r;
  try{
   r=await fetch('/api/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
@@ -55,11 +56,19 @@ export function db(method,key,data){
  });
 }
 export function routeLink({page='home',...rest}){
+ if(/^p[1-9]\d{0,8}$/.test(rest.id)&&/^p[1-9]\d{0,8}$/.test(rest.graph)){
+  return '#'+rest.id+'/rg'+(rest.id===rest.graph?'':'?focus='+rest.graph);
+ }
  const state=Object.fromEntries(Object.entries(rest).filter(([_,v])=>v!==''&&v!=null&&v!==false&&!(v===1&&_==='p')&&!(typeof v==='object'&&!Object.keys(v).length)));
  return '#'+page+(Object.keys(state).length?'?'+encodeURIComponent(JSON.stringify(state)):'');
 }
 export function parseRoute(){
  const [page,data]=location.hash.slice(1).split('?');
+ const graph=page.match(/^(p[1-9]\d{0,8})\/rg\/?$/);
+ if(graph){
+  const focus=new URLSearchParams(data).get('focus');
+  return {page:'library',kind:'producer',id:graph[1],graph:/^p[1-9]\d{0,8}$/.test(focus)?focus:graph[1]};
+ }
  if(/^[vcrpstgiq]\d+$/.test(page))return {page:'home',id:page};
  try{
   const r=data?JSON.parse(decodeURIComponent(data)):{};
